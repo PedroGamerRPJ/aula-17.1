@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo do Foguete Espacial</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Tela Inicial -->
+    <div id="startScreen" class="screen active">
+        <div class="container">
+            <h1>🚀 JOGO DO FOGUETE ESPACIAL</h1>
+            <p>Escolha o tempo de partida do foguete:</p>
+            <div class="time-selector">
+                <button class="time-btn" data-time="3">3 segundos</button>
+                <button class="time-btn" data-time="5">5 segundos</button>
+                <button class="time-btn" data-time="10">10 segundos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Contagem Regressiva -->
+    <div id="countdownScreen" class="screen">
+        <div class="container">
+            <h2>PREPARANDO LANÇAMENTO</h2>
+            <div id="countdown" class="countdown">3</div>
+            <p>Prepare-se para o lançamento!</p>
+        </div>
+    </div>
+
+    <!-- Fase Espacial -->
+    <div id="spacePhase" class="screen">
+        <div class="game-ui">
+            <div class="timer">Tempo: <span id="spaceTimer">60</span>s</div>
+            <div class="controls-info">Use A e D para mover o foguete</div>
+        </div>
+        <canvas id="spaceCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <!-- Tela de Game Over -->
+    <div id="gameOverScreen" class="screen">
+        <div class="container">
+            <h2>💥 GAME OVER</h2>
+            <p>Você colidiu com um obstáculo!</p>
+            <button id="restartBtn" class="btn">Recomeçar</button>
+        </div>
+    </div>
+
+    <!-- Tela de Vitória Fase 1 -->
+    <div id="victoryScreen" class="screen">
+        <div class="container">
+            <h2>🎉 PARABÉNS!</h2>
+            <p>Você sobreviveu 1 minuto no espaço!</p>
+            <p>Bem-vindo ao planeta desconhecido!</p>
+            <div class="choice-buttons">
+                <button id="nextPhaseBtn" class="btn">Passar de Fase</button>
+                <button id="restartGameBtn" class="btn">Recomeçar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fase Planetária -->
+    <div id="planetPhase" class="screen">
+        <div class="game-ui">
+            <div class="controls-info">A/D: mover | W: pular | S: agachar | ESPAÇO: atirar</div>
+            <div class="health">Vida: <span id="playerHealth">100</span></div>
+        </div>
+        <canvas id="planetCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <!-- Tela de Vitória Final -->
+    <div id="finalVictoryScreen" class="screen">
+        <div class="container">
+            <h2>🏆 PARABÉNS!</h2>
+            <p>Você zerou o jogo!</p>
+            <p>Deseja recomeçar fase ou recomeçar jogo?</p>
+            <div class="choice-buttons">
+                <button id="restartPhaseBtn" class="btn">Recomeçar Fase</button>
+                <button id="restartFullGameBtn" class="btn">Recomeçar Jogo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
+
